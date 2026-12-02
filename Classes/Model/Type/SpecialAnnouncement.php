@@ -26,7 +26,6 @@ use Brotkrueml\Schema\Core\Model\AbstractType;
  * expect to improve the markup iteratively as it is deployed and as feedback emerges from use. In addition to our
  * usual [Github entry](https://github.com/schemaorg/schemaorg/issues/2490), feedback comments can also be provided in [this document](https://docs.google.com/document/d/1fpdFFxk8s87CWwACs53SGkYv3aafSxz_DTtOQxMrBJQ/edit#).
  *
- *
  * While this schema is designed to communicate urgent crisis-related information, it is not the same as an emergency warning technology like [CAP](https://en.wikipedia.org/wiki/Common_Alerting_Protocol), although there may be overlaps. The intent is to cover
  * the kinds of everyday practical information being posted to existing websites during an emergency situation.
  *
