@@ -35,13 +35,15 @@ final readonly class MarkupCacheHandler
 
     public function getMarkup(): ?string
     {
-        $pageCacheIdentifier = $this->getCacheIdentifier();
-        if ($this->persistentCache->has($pageCacheIdentifier)) {
-            return $this->persistentCache->get($pageCacheIdentifier);
-        }
+        // Check first for runtime cache to get correct markup for admin panel if caching is disallowed
         if ($this->runtimeCache->has(self::TRANSIENT_MARKUP_CACHE_IDENTIFIER)) {
             // Page might not be cached, then the markup might be in the runtime cache
             return $this->runtimeCache->get(self::TRANSIENT_MARKUP_CACHE_IDENTIFIER);
+        }
+
+        $pageCacheIdentifier = $this->getCacheIdentifier();
+        if ($this->persistentCache->has($pageCacheIdentifier)) {
+            return $this->persistentCache->get($pageCacheIdentifier);
         }
 
         return null;

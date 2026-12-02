@@ -7,6 +7,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- Frontend preview shows the live markup instead of workspace drafts (#173)
+
 ## [4.5.0] - 2026-11-10
 
 ### Deprecated

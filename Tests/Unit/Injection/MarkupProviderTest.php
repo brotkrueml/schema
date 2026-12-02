@@ -21,6 +21,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\ServerRequestInterface;
 use TYPO3\CMS\Core\EventDispatcher\NoopEventDispatcher;
+use TYPO3\CMS\Frontend\Cache\CacheInstruction;
 use TYPO3\CMS\Frontend\Page\PageInformation;
 
 #[CoversClass(MarkupProvider::class)]
@@ -30,14 +31,19 @@ final class MarkupProviderTest extends TestCase
     public function getMarkupReturnsMarkupIfSeoExtensionIsNotAvailable(): void
     {
         $subject = $this->buildSubject(
-            cachedMarkup: 'some markup',
+            cachedMarkup: 'cached markup',
         );
 
         $requestStub = self::createStub(ServerRequestInterface::class);
+        $requestStub
+            ->method('getAttribute')
+            ->willReturnMap([
+                ['frontend.cache.instruction', new CacheInstruction()],
+            ]);
 
         $actual = $subject->getMarkup($requestStub);
 
-        self::assertSame('some markup', $actual);
+        self::assertSame('cached markup', $actual);
     }
 
     #[Test]
@@ -45,7 +51,7 @@ final class MarkupProviderTest extends TestCase
     {
         $subject = $this->buildSubject(
             isSeoAvailable: true,
-            cachedMarkup: 'some markup',
+            cachedMarkup: 'cached markup',
         );
 
         $pageInformation = new PageInformation();
@@ -57,11 +63,12 @@ final class MarkupProviderTest extends TestCase
             ->method('getAttribute')
             ->willReturnMap([
                 ['frontend.page.information', $pageInformation],
+                ['frontend.cache.instruction', new CacheInstruction()],
             ]);
 
         $actual = $subject->getMarkup($requestStub);
 
-        self::assertSame('some markup', $actual);
+        self::assertSame('cached markup', $actual);
     }
 
     #[Test]
@@ -70,7 +77,7 @@ final class MarkupProviderTest extends TestCase
         $subject = $this->buildSubject(
             isSeoAvailable: true,
             embedMarkupOnNoIndexPages: true,
-            cachedMarkup: 'some markup',
+            cachedMarkup: 'cached markup',
         );
 
         $pageInformation = new PageInformation();
@@ -82,11 +89,12 @@ final class MarkupProviderTest extends TestCase
             ->method('getAttribute')
             ->willReturnMap([
                 ['frontend.page.information', $pageInformation],
+                ['frontend.cache.instruction', new CacheInstruction()],
             ]);
 
         $actual = $subject->getMarkup($requestStub);
 
-        self::assertSame('some markup', $actual);
+        self::assertSame('cached markup', $actual);
     }
 
     #[Test]
@@ -94,7 +102,7 @@ final class MarkupProviderTest extends TestCase
     {
         $subject = $this->buildSubject(
             isSeoAvailable: true,
-            cachedMarkup: 'some markup',
+            cachedMarkup: 'cached markup',
         );
 
         $pageInformation = new PageInformation();
@@ -121,6 +129,33 @@ final class MarkupProviderTest extends TestCase
         );
 
         $requestStub = self::createStub(ServerRequestInterface::class);
+        $requestStub
+            ->method('getAttribute')
+            ->willReturnMap([
+                ['frontend.cache.instruction', new CacheInstruction()],
+            ]);
+        $actual = $subject->getMarkup($requestStub);
+
+        self::assertSame('rendered markup', $actual);
+    }
+
+    #[Test]
+    public function getMarkupReturnsFreshMarkupRenderedFromSchemaManagerIfCachingIsNotAllowed(): void
+    {
+        $subject = $this->buildSubject(
+            cachedMarkup: 'cached markup',
+            renderedJsonLd: 'rendered markup',
+        );
+
+        $cacheInstruction = new CacheInstruction();
+        $cacheInstruction->disableCache('for testing');
+
+        $requestStub = self::createStub(ServerRequestInterface::class);
+        $requestStub
+            ->method('getAttribute')
+            ->willReturnMap([
+                ['frontend.cache.instruction', $cacheInstruction],
+            ]);
         $actual = $subject->getMarkup($requestStub);
 
         self::assertSame('rendered markup', $actual);

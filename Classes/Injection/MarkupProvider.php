@@ -41,7 +41,12 @@ final readonly class MarkupProvider
             return '';
         }
 
-        $markup = $this->markupCacheHandler->getMarkup();
+        // Caching may be not allowed in case, for example, of a workspace preview.
+        // storeMarkup() already checks for allowed caching.
+        $markup = $request->getAttribute('frontend.cache.instruction')->isCachingAllowed()
+            ? $this->markupCacheHandler->getMarkup()
+            : null;
+
         if ($markup === null) {
             $this->dispatchRenderAdditionalTypesEvent($request);
             $markup = $this->schemaManager->renderJsonLd();

@@ -111,7 +111,50 @@ final class MarkupCacheHandlerTest extends FunctionalTestCase
     }
 
     #[Test]
-    public function storeMarkupStoresMarkupinPersistentCacheCorrectly(): void
+    public function getMarkupReturnsMarkupFromRuntimeCacheCorrectlyIfAlsoPersistentCacheEntryIsAvailable(): void
+    {
+        $requestStubForPersistentMarkups = self::createStub(ServerRequestInterface::class);
+        $requestStubForPersistentMarkups
+            ->method('getAttribute')
+            ->willReturnMap([
+                [
+                    'frontend.cache.instruction',
+                    new CacheInstruction(),
+                ],
+                [
+                    'frontend.cache.collector',
+                    new CacheDataCollector(),
+                ],
+            ]);
+
+        $this->subject->storeMarkup('persistent-cached markup', $requestStubForPersistentMarkups);
+
+        $cacheInstruction = new CacheInstruction();
+        $cacheInstruction->disableCache('for testing');
+
+        $requestStubForRuntimeMarkup = self::createStub(ServerRequestInterface::class);
+        $requestStubForRuntimeMarkup
+            ->method('getAttribute')
+            ->willReturnMap([
+                [
+                    'frontend.cache.instruction',
+                    $cacheInstruction,
+                ],
+                [
+                    'frontend.cache.collector',
+                    new CacheDataCollector(),
+                ],
+            ]);
+
+        $this->subject->storeMarkup('runtime-cached markup', $requestStubForPersistentMarkups);
+
+        $actual = $this->subject->getMarkup();
+
+        self::assertSame('runtime-cached markup', $actual);
+    }
+
+    #[Test]
+    public function storeMarkupStoresMarkupInPersistentCacheCorrectly(): void
     {
         $currentTimeStamp = \time();
 
