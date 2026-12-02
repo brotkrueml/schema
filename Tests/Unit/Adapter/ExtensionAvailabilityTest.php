@@ -25,6 +25,7 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 final class ExtensionAvailabilityTest extends TestCase
 {
     private PackageManager&Stub $packageManagerStub;
+
     private ExtensionAvailability $subject;
 
     protected function setUp(): void

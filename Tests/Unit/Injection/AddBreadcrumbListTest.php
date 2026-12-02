@@ -39,8 +39,11 @@ use TYPO3\CMS\Frontend\Page\PageInformation;
 final class AddBreadcrumbListTest extends TestCase
 {
     private RenderAdditionalTypesEvent $event;
+
     private PageInformation $pageInformation;
+
     private ServerRequestInterface&Stub $requestStub;
+
     private TypeFactory $typeFactory;
 
     protected function setUp(): void

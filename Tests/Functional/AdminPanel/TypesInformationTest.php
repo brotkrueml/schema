@@ -41,6 +41,7 @@ final class TypesInformationTest extends FunctionalTestCase
     ];
 
     private Stub&MarkupCacheHandler $markupCacheHandlerStub;
+
     private TypesInformation $subject;
 
     protected function setUp(): void

@@ -31,9 +31,13 @@ use TYPO3\CMS\Frontend\Page\PageInformation;
 final class AddWebPageTypeTest extends TestCase
 {
     private ExtensionConfiguration&Stub $extensionConfigurationStub;
+
     private PageInformation $pageInformation;
+
     private RenderAdditionalTypesEvent $event;
+
     private ServerRequestInterface&Stub $requestStub;
+
     private TypeFactory $typeFactory;
 
     protected function setUp(): void

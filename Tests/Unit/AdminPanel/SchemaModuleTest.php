@@ -24,6 +24,7 @@ use TYPO3\CMS\Core\Localization\LanguageService;
 final class SchemaModuleTest extends TestCase
 {
     private MarkupCacheHandler&Stub $markupCacheHandlerStub;
+
     private SchemaModule $subject;
 
     protected function setUp(): void

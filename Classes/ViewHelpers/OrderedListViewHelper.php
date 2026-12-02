@@ -41,6 +41,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\Exception;
 final class OrderedListViewHelper extends AbstractViewHelper
 {
     private const ARGUMENT_AS = '-as';
+
     private const ARGUMENT_ITEMS = 'items';
 
     public function __construct(
@@ -69,6 +70,7 @@ final class OrderedListViewHelper extends AbstractViewHelper
         /** @var TypeInterface $type */
         $type = $this->typeStack->pop();
         $type->addProperty($this->arguments[self::ARGUMENT_AS], new OrderedList(...$this->arguments[self::ARGUMENT_ITEMS]));
+
         $this->typeStack->push($type);
 
         return '';

@@ -18,14 +18,13 @@ return RectorConfig::configure()
     ])
     ->withImportNames(
         importShortClasses: false,
-        removeUnusedImports: true,
     )
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
+        codingStyle: true,
         typeDeclarations: true,
         typeDeclarationDocblocks: true,
-        earlyReturn: true,
         phpunitCodeQuality: true,
     )
     ->withComposerBased(

@@ -22,6 +22,7 @@ use Psr\Http\Message\ServerRequestInterface;
 final class IsMarkupToBeInjectedEventTest extends TestCase
 {
     private Stub&ServerRequestInterface $requestStub;
+
     private IsMarkupToBeInjectedEvent $subject;
 
     protected function setUp(): void

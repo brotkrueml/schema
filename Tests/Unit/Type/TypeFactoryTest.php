@@ -27,6 +27,7 @@ use PHPUnit\Framework\TestCase;
 final class TypeFactoryTest extends TestCase
 {
     private TypeFactory $subject;
+
     private TypeRegistry $typeRegistry;
 
     protected function setUp(): void

@@ -31,6 +31,7 @@ use TYPO3Fluid\Fluid\Core\ViewHelper\Exception;
 final class PropertyViewHelper extends AbstractViewHelper
 {
     private const ARGUMENT_AS = '-as';
+
     private const ARGUMENT_VALUE = 'value';
 
     public function __construct(
@@ -59,6 +60,7 @@ final class PropertyViewHelper extends AbstractViewHelper
         /** @var TypeInterface $type */
         $type = $this->typeStack->pop();
         $type->addProperty($this->arguments[self::ARGUMENT_AS], $this->arguments[self::ARGUMENT_VALUE]);
+
         $this->typeStack->push($type);
 
         return '';

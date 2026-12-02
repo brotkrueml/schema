@@ -21,14 +21,18 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 final class SchemaManager
 {
     private const WEBPAGE_PROPERTY_BREADCRUMB = 'breadcrumb';
+
     private const WEBPAGE_PROPERTY_MAIN_ENTITY = 'mainEntity';
 
     private readonly MainEntityOfWebPageBag $mainEntityOfWebPageBag;
+
     /**
      * @var list<TypeInterface>
      */
     private array $types = [];
+
     private ?TypeInterface $webPage = null;
+
     /**
      * @var list<BreadcrumbList>
      */

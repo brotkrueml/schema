@@ -19,6 +19,7 @@ use Brotkrueml\Schema\Core\Model\TypeInterface;
 class GenericStub implements NodeIdentifierInterface, TypeInterface
 {
     protected ?string $id = null;
+
     protected array $properties = [];
 
     public function defineProperties(array $properties): static

@@ -26,6 +26,7 @@ final class MainEntityOfWebPageBag implements \Countable
      * @var TypeInterface[]
      */
     private array $types = [];
+
     private bool $isPrioritised = false;
 
     /**

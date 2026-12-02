@@ -109,9 +109,9 @@ final class AbstractTypeTest extends TestCase
 
         $subject = new Thing($additionalPropertiesProvider);
 
-        $indexOfSomeAdditionalProperty = \array_search('someAdditionalProperty', $subject->getPropertyNames());
-        $indexOfAnotherAdditionalProperty = \array_search('anotherAdditionalProperty', $subject->getPropertyNames());
-        $indexOfName = \array_search('name', $subject->getPropertyNames());
+        $indexOfSomeAdditionalProperty = \array_search('someAdditionalProperty', $subject->getPropertyNames(), true);
+        $indexOfAnotherAdditionalProperty = \array_search('anotherAdditionalProperty', $subject->getPropertyNames(), true);
+        $indexOfName = \array_search('name', $subject->getPropertyNames(), true);
 
         self::assertLessThan($indexOfName, $indexOfAnotherAdditionalProperty);
         self::assertLessThan($indexOfSomeAdditionalProperty, $indexOfName);

@@ -18,6 +18,7 @@ namespace Brotkrueml\Schema\Model\DataType;
 final readonly class Boolean
 {
     public const FALSE = 'https://schema.org/False';
+
     public const TRUE = 'https://schema.org/True';
 
     public static function convertToTerm(bool $value): string

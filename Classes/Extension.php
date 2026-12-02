@@ -19,9 +19,11 @@ final readonly class Extension
     public const KEY = 'schema';
 
     public const LANGUAGE_PATH_DATABASE = 'LLL:EXT:' . self::KEY . '/Resources/Private/Language/locallang_db.xlf';
+
     public const LANGUAGE_PATH_DEFAULT = 'LLL:EXT:' . self::KEY . '/Resources/Private/Language/locallang.xlf';
 
     public const CACHE_IDENTIFIER = 'tx_' . self::KEY;
+
     public const CACHE_MARKUP_SERVICE_ID = 'cache.' . self::CACHE_IDENTIFIER;
 
     public const RUNTIME_CACHE_PAGE_CACHE_IDENTIFIER = 'tx_' . self::KEY . '_page_cache_identifier';

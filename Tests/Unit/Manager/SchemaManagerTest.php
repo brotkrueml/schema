@@ -29,8 +29,11 @@ use PHPUnit\Framework\TestCase;
 final class SchemaManagerTest extends TestCase
 {
     private SchemaManager $subject;
+
     private \ReflectionProperty $rendererTypes;
+
     private Renderer $renderer;
+
     private AdditionalPropertiesProvider $additionalPropertiesProvider;
 
     protected function setUp(): void

@@ -27,6 +27,7 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 final class TypesTest extends TestCase
 {
     private TypeRegistry $typeRegistry;
+
     private Types $subject;
 
     protected function setUp(): void
