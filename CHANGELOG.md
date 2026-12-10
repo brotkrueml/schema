@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [4.5.1] - 2026-12-10
+
 ### Fixed
 - Frontend preview shows the live markup instead of workspace drafts (#173)
 
@@ -684,7 +686,8 @@ Initial release
 - View helpers for usage in Fluid templates
 
 
-[Unreleased]: https://github.com/brotkrueml/schema/compare/v4.5.0...HEAD
+[Unreleased]: https://github.com/brotkrueml/schema/compare/v4.5.1...HEAD
+[4.5.1]: https://github.com/brotkrueml/schema/compare/v4.5.0...v4.5.1
 [4.5.0]: https://github.com/brotkrueml/schema/compare/v4.4.0...v4.5.0
 [4.4.0]: https://github.com/brotkrueml/schema/compare/v4.3.0...v4.4.0
 [4.3.0]: https://github.com/brotkrueml/schema/compare/v4.2.3...v4.3.0
