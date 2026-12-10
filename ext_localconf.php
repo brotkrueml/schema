@@ -7,7 +7,9 @@ use TYPO3\CMS\Core\Utility\ExtensionManagementUtility;
 use Brotkrueml\Schema\AdminPanel\SchemaModule;
 use Brotkrueml\Schema\AdminPanel\TypesInformation;
 
-defined('TYPO3') || die();
+if (! defined('TYPO3')) {
+    die();
+}
 
 $GLOBALS['TYPO3_CONF_VARS']['SYS']['fluid']['namespaces']['schema'] = ['Brotkrueml\\Schema\\ViewHelpers'];
 
